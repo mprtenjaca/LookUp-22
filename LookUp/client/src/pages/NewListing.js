@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Button, Card, Col, Form, FormGroup, Row } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { GLOBALTYPES } from "../redux/types/globalTypes";
-import { useParams } from "react-router";
 
 import "../assets/css/listing.css";
 import { categories } from "../utils/categoriesConstants";
@@ -11,6 +10,7 @@ import camera from "../assets/images/camera.ico";
 import { checkImage, imageUpload } from "../utils/imageUpload";
 import { createListing } from "../redux/actions/listingAction";
 import { validateListing } from "../utils/validate";
+import { socket } from "../redux/socket";
 
 const NewListing = () => {
   const dispatch = useDispatch();
@@ -54,7 +54,6 @@ const NewListing = () => {
 
     if (name === "category") {
       categories.filter((item) => {
-        console.log(item.heading)
         if (item.path === value) {
           setCurrentCategory(item.sub);
         }
@@ -104,12 +103,13 @@ const NewListing = () => {
       })
     }
 
-    dispatch(createListing({ productData, auth }));
+    dispatch(createListing({ productData, auth, socket }));
+    setProductData(initialState)
   };
 
   return (
     <>
-      <div className="container">
+      <div className="new-listing-container">
         <Form onSubmit={handleSubmit}>
           <Row>
           <Row>
@@ -136,7 +136,7 @@ const NewListing = () => {
 
           <FormGroup>
             <Row>
-              <Col md={6}>
+              <Col md={6} sm={6} xs={6}>
                 <label>Category</label>
                 <br />
                 <select
@@ -156,7 +156,7 @@ const NewListing = () => {
                   ))}
                 </select>
               </Col>
-              <Col md={4}>
+              <Col md={4} sm={6} xs={6}>
                 <label>Price</label>
                 <br />
                 <input
@@ -168,7 +168,7 @@ const NewListing = () => {
                   onChange={handleChangeInput}
                 />
               </Col>
-              <Col md={2}>
+              <Col md={2} sm={6} xs={6} className="custom-col currency">
                 <label>Currency</label>
                 <br />
                 <select
@@ -184,12 +184,7 @@ const NewListing = () => {
                   </option>
                 </select>
               </Col>
-            </Row>
-          </FormGroup>
-
-          <FormGroup>
-            <Row>
-              <Col md={6}>
+              <Col md={6} sm={6} xs={6} className="custom-col">
                 <label>Subategory</label>
                 <br />
                 <select
@@ -212,7 +207,7 @@ const NewListing = () => {
                 </select>
               </Col>
 
-              <Col md={6}>
+              <Col md={6} className="custom-col">
                 <label>Condition</label>
                 <br />
                 <select
@@ -257,7 +252,7 @@ const NewListing = () => {
               </Col>
             </Row>
             <Row>
-              <Col lg={3}>
+              <Col md={3} sm={3} xs={6}>
                 <label
                   className={`photo-upload ${photos[0] ? "photoHover" : ""}`}
                   style={photos[0] ? { border: "none" } : {}}
@@ -287,7 +282,7 @@ const NewListing = () => {
                 </label>
                 <p className="main-image">MAIN PHOTO</p>
               </Col>
-              <Col lg={3}>
+              <Col md={3} sm={3} xs={6}>
                 <label
                   className={`photo-upload ${photos[1] ? "photoHover" : ""}`}
                   style={photos[1] ? { border: "none" } : {}}
@@ -316,7 +311,7 @@ const NewListing = () => {
                   />
                 </label>
               </Col>
-              <Col lg={3}>
+              <Col md={3} sm={3} xs={6}>
                 <label
                   className={`photo-upload ${photos[2] ? "photoHover" : ""}`}
                   style={photos[2] ? { border: "none" } : {}}
@@ -345,7 +340,7 @@ const NewListing = () => {
                   />
                 </label>
               </Col>
-              <Col lg={3}>
+              <Col md={3} sm={3} xs={6}>
                 <label
                   className={`photo-upload ${photos[3] ? "photoHover" : ""}`}
                   style={photos[3] ? { border: "none" } : {}}
@@ -385,30 +380,32 @@ const NewListing = () => {
             </Row>
             <Row>
               <Col lg={2}>
+                <label>City</label>
                 <input
                   className={alert.city ? "error" : ""}
                   type="text"
                   name="city"
-                  placeholder="City"
+                  placeholder=""
                   value={city}
                   onChange={handleChangeInput}
                 />
               </Col>
               <Col lg={2}>
+                <label>Postal code</label>
                 <input
                   className={alert.postalCode ? "error" : ""}
                   type="text"
                   name="postalCode"
-                  placeholder="Postal code"
+                  placeholder=""
                   value={postalCode}
                   onChange={handleChangeInput}
                 />
               </Col>
             </Row>
           </FormGroup>
-          <Row>
+          <Row className="post-row">
             <Col md={12}>
-              <Button type="submit" className="submit-button">SUBMIT</Button>
+              <button type="submit" className="submit-button">POST</button>
             </Col>
           </Row>
           </Row>
