@@ -87,5 +87,4 @@ LookUp/server/socket/           real-time events
 
 ## Status
 
-A finished learning project from 2022. This is the complete version; the first one is in
-[LookUp](https://github.com/mprtenjaca/LookUp).
+A finished learning project from 2022, no longer developed.
